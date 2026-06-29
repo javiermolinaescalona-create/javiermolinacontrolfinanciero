@@ -13,18 +13,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #1a1a1a;
-      background-color: #f4f6f8;
-    }
-
     :root {
       --azul-petroleo: #0A3D62;
       --azul-corporativo: #0d6efd;
       --gris-profesional: #f4f6f8;
       --gris-oscuro: #1a1a1a;
       --blanco: #ffffff;
+      --borde: #e5e7eb;
+      --radius: 12px;
+      --shadow-sm: 0 12px 35px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gris-oscuro);
+      background-color: var(--gris-profesional);
     }
 
     .fade-in {
@@ -40,10 +45,22 @@
       }
     }
 
+    .rounded-card {
+      border-radius: var(--radius);
+    }
+
+    .img-showcase {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      height: auto;
+      background: var(--borde);
+    }
+
     .navbar {
       padding: 18px 0;
       background: var(--blanco) !important;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--borde);
     }
 
     .navbar-brand {
@@ -87,28 +104,20 @@
     .service-card {
       background: var(--blanco);
       padding: 40px;
-      border-radius: 12px;
-      border: 1px solid #e5e7eb;
+      border-radius: var(--radius);
+      border: 1px solid var(--borde);
       transition: all .25s ease;
       height: 100%;
     }
 
     .service-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
-    }
-
-    .about-img {
-      border-radius: 12px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-      width: 100%;
-      height: auto;
-      background: #e5e7eb;
+      box-shadow: var(--shadow-sm);
     }
 
     .dashboard-img {
-      border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
       width: 100%;
     }
 
@@ -185,34 +194,12 @@
       <p class="section-subtitle">
         Ayudo a pymes y directivos a tomar decisiones con claridad, basadas en datos reales y análisis profesional.
       </p>
-
-      <div class="row g-4 mt-4">
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">📌 Precisión que reduce la incertidumbre</h5>
-            <p>KPIs, modelos y reporting que te muestran exactamente qué está pasando en tu negocio.</p>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">📌 Visión estratégica para crecer</h5>
-            <p>Análisis claro, orientado a decisiones y enfocado en rentabilidad.</p>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">📌 Control total sin contratar personal</h5>
-            <p>Un Controller externo que te acompaña, te guía y te da tranquilidad.</p>
-          </div>
-        </div>
-      </div>
+      <div id="valor-cards" class="row g-4 mt-4"></div>
     </div>
   </section>
 
   <!-- PYMES DE MÁLAGA -->
-  <section id="pymes-malaga" class="py-5 fade-in" style="background-color: #ffffff;">
+  <section id="pymes-malaga" class="py-5 fade-in bg-white">
     <div class="container">
       <div class="row align-items-center">
 
@@ -244,8 +231,7 @@
         </div>
 
         <div class="col-md-6 text-center">
-          <img src="https://picsum.photos/600/400?blur=2" alt="Pymes de Málaga" class="about-img"
-            style="border-radius: 12px;">
+          <img src="https://picsum.photos/600/400?blur=2" alt="Pymes de Málaga" class="img-showcase">
         </div>
 
       </div>
@@ -257,32 +243,7 @@
     <div class="container text-center">
       <h2 class="section-title">Servicios</h2>
       <p class="section-subtitle">Soluciones financieras con enfoque consultivo y rigor técnico.</p>
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">📊 Análisis Financiero Avanzado</h5>
-            <p>Descubre qué funciona, qué no y dónde estás perdiendo dinero. Reporting ejecutivo para decisiones rápidas
-              y seguras.</p>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">📈 Presupuestos & Forecast</h5>
-            <p>Modelos financieros que anticipan riesgos, escenarios y necesidades futuras. Planifica con meses de
-              ventaja.</p>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="service-card">
-            <h5 class="fw-bold">💼 Control de Gestión</h5>
-            <p>Procesos, dashboards y seguimiento continuo para que tu empresa funcione con precisión y sin
-              improvisaciones.</p>
-          </div>
-        </div>
-      </div>
+      <div id="servicios-cards" class="row g-4"></div>
     </div>
   </section>
 
@@ -321,40 +282,7 @@
       </div>
 
       <div id="carouselTestimonios" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-
-          <div class="carousel-item active">
-            <div class="service-card mx-auto" style="max-width: 800px;">
-              <p class="fst-italic">
-                “Gracias al reporting de Javier, por fin entendemos qué líneas de negocio son rentables y cuáles no.
-                Ahora tomamos decisiones con datos, no con intuiciones.”
-              </p>
-              <h6 class="fw-bold mt-3">— Director General, Empresa Industrial de Málaga</h6>
-            </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="service-card mx-auto" style="max-width: 800px;">
-              <p class="fst-italic">
-                “Sus modelos de forecast nos han permitido anticipar tensiones de tesorería y planificar con meses de
-                ventaja. Profesional, claro y muy riguroso.”
-              </p>
-              <h6 class="fw-bold mt-3">— CFO, Empresa de Servicios</h6>
-            </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="service-card mx-auto" style="max-width: 800px;">
-              <p class="fst-italic">
-                “El dashboard financiero que nos diseñó cambió nuestra forma de gestionar. Información clave en un
-                vistazo.”
-              </p>
-              <h6 class="fw-bold mt-3">— CEO, Startup Tecnológica</h6>
-            </div>
-          </div>
-
-        </div>
-
+        <div id="testimonios-inner" class="carousel-inner"></div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonios" data-bs-slide="prev">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
           <span class="visually-hidden">Anterior</span>
@@ -386,7 +314,7 @@
         </div>
 
         <div class="col-md-6 text-center">
-          <img src="ruta-de-tu-foto-profesional.jpg" class="about-img" alt="Foto profesional de Javier Molina">
+          <img src="ruta-de-tu-foto-profesional.jpg" class="img-showcase" alt="Foto profesional de Javier Molina">
         </div>
 
       </div>
@@ -454,6 +382,83 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ── Shared rendering utilities ── */
+
+    /**
+     * Renders a grid of service-style cards into a container.
+     * @param {string} containerId - Target element id.
+     * @param {{icon: string, title: string, text: string}[]} items - Card data.
+     */
+    function renderCardGrid(containerId, items) {
+      var container = document.getElementById(containerId);
+      items.forEach(function (item) {
+        var col = document.createElement('div');
+        col.className = 'col-md-4';
+        col.innerHTML =
+          '<div class="service-card">' +
+            '<h5 class="fw-bold">' + item.icon + ' ' + item.title + '</h5>' +
+            '<p>' + item.text + '</p>' +
+          '</div>';
+        container.appendChild(col);
+      });
+    }
+
+    /**
+     * Renders Bootstrap carousel slides into a .carousel-inner container.
+     * @param {string} containerId - Target element id.
+     * @param {{quote: string, author: string}[]} items - Testimonial data.
+     */
+    function renderTestimonials(containerId, items) {
+      var container = document.getElementById(containerId);
+      items.forEach(function (item, index) {
+        var slide = document.createElement('div');
+        slide.className = 'carousel-item' + (index === 0 ? ' active' : '');
+        slide.innerHTML =
+          '<div class="service-card mx-auto" style="max-width:800px">' +
+            '<p class="fst-italic">' + item.quote + '</p>' +
+            '<h6 class="fw-bold mt-3">' + item.author + '</h6>' +
+          '</div>';
+        container.appendChild(slide);
+      });
+    }
+
+    /* ── Data ── */
+
+    var valorCards = [
+      { icon: '\ud83d\udccc', title: 'Precisi\u00f3n que reduce la incertidumbre',
+        text: 'KPIs, modelos y reporting que te muestran exactamente qu\u00e9 est\u00e1 pasando en tu negocio.' },
+      { icon: '\ud83d\udccc', title: 'Visi\u00f3n estrat\u00e9gica para crecer',
+        text: 'An\u00e1lisis claro, orientado a decisiones y enfocado en rentabilidad.' },
+      { icon: '\ud83d\udccc', title: 'Control total sin contratar personal',
+        text: 'Un Controller externo que te acompa\u00f1a, te gu\u00eda y te da tranquilidad.' }
+    ];
+
+    var serviciosCards = [
+      { icon: '\ud83d\udcca', title: 'An\u00e1lisis Financiero Avanzado',
+        text: 'Descubre qu\u00e9 funciona, qu\u00e9 no y d\u00f3nde est\u00e1s perdiendo dinero. Reporting ejecutivo para decisiones r\u00e1pidas y seguras.' },
+      { icon: '\ud83d\udcc8', title: 'Presupuestos &amp; Forecast',
+        text: 'Modelos financieros que anticipan riesgos, escenarios y necesidades futuras. Planifica con meses de ventaja.' },
+      { icon: '\ud83d\udcbc', title: 'Control de Gesti\u00f3n',
+        text: 'Procesos, dashboards y seguimiento continuo para que tu empresa funcione con precisi\u00f3n y sin improvisaciones.' }
+    ];
+
+    var testimoniosData = [
+      { quote: '\u201cGracias al reporting de Javier, por fin entendemos qu\u00e9 l\u00edneas de negocio son rentables y cu\u00e1les no. Ahora tomamos decisiones con datos, no con intuiciones.\u201d',
+        author: '\u2014 Director General, Empresa Industrial de M\u00e1laga' },
+      { quote: '\u201cSus modelos de forecast nos han permitido anticipar tensiones de tesorer\u00eda y planificar con meses de ventaja. Profesional, claro y muy riguroso.\u201d',
+        author: '\u2014 CFO, Empresa de Servicios' },
+      { quote: '\u201cEl dashboard financiero que nos dise\u00f1\u00f3 cambi\u00f3 nuestra forma de gestionar. Informaci\u00f3n clave en un vistazo.\u201d',
+        author: '\u2014 CEO, Startup Tecnol\u00f3gica' }
+    ];
+
+    /* ── Render ── */
+
+    renderCardGrid('valor-cards', valorCards);
+    renderCardGrid('servicios-cards', serviciosCards);
+    renderTestimonials('testimonios-inner', testimoniosData);
+  </script>
 </body>
 
 </html>
