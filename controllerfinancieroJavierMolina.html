@@ -30,14 +30,12 @@
     .fade-in {
       opacity: 0;
       transform: translateY(20px);
-      animation: fadeIn 1s ease forwards;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .navbar {
@@ -454,6 +452,106 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application modules (loaded as inline scripts for static hosting) -->
+  <script>
+    // ── Form Validation (from src/formValidation.js) ──
+    (function () {
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function validateName(name) {
+        if (typeof name !== 'string') return { valid: false, error: 'El nombre es obligatorio.' };
+        var trimmed = name.trim();
+        if (trimmed.length === 0) return { valid: false, error: 'El nombre es obligatorio.' };
+        if (trimmed.length < 2) return { valid: false, error: 'El nombre debe tener al menos 2 caracteres.' };
+        return { valid: true, error: null };
+      }
+
+      function validateEmail(email) {
+        if (typeof email !== 'string') return { valid: false, error: 'El correo electrónico es obligatorio.' };
+        var trimmed = email.trim();
+        if (trimmed.length === 0) return { valid: false, error: 'El correo electrónico es obligatorio.' };
+        if (!emailRegex.test(trimmed)) return { valid: false, error: 'El formato del correo electrónico no es válido.' };
+        return { valid: true, error: null };
+      }
+
+      function validateMessage(message) {
+        if (typeof message !== 'string') return { valid: false, error: 'El mensaje es obligatorio.' };
+        var trimmed = message.trim();
+        if (trimmed.length === 0) return { valid: false, error: 'El mensaje es obligatorio.' };
+        if (trimmed.length < 10) return { valid: false, error: 'El mensaje debe tener al menos 10 caracteres.' };
+        return { valid: true, error: null };
+      }
+
+      var form = document.querySelector('#contacto form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var inputs = form.querySelectorAll('input, textarea');
+          var nameVal = inputs[0] ? inputs[0].value : '';
+          var emailVal = inputs[1] ? inputs[1].value : '';
+          var msgVal = inputs[2] ? inputs[2].value : '';
+
+          var nameRes = validateName(nameVal);
+          var emailRes = validateEmail(emailVal);
+          var msgRes = validateMessage(msgVal);
+
+          // Clear previous errors
+          form.querySelectorAll('.invalid-feedback').forEach(function (el) { el.remove(); });
+          inputs.forEach(function (inp) { inp.classList.remove('is-invalid'); });
+
+          var hasError = false;
+          [[inputs[0], nameRes], [inputs[1], emailRes], [inputs[2], msgRes]].forEach(function (pair) {
+            if (!pair[1].valid && pair[0]) {
+              hasError = true;
+              pair[0].classList.add('is-invalid');
+              var feedback = document.createElement('div');
+              feedback.className = 'invalid-feedback';
+              feedback.textContent = pair[1].error;
+              pair[0].parentNode.appendChild(feedback);
+            }
+          });
+
+          if (!hasError) {
+            alert('Mensaje enviado correctamente. Gracias por contactarnos.');
+            form.reset();
+          }
+        });
+      }
+    })();
+
+    // ── Smooth Scroll Navigation (from src/navigation.js) ──
+    (function () {
+      document.querySelectorAll('.nav-link[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = this.getAttribute('href').substring(1);
+          var target = document.getElementById(targetId);
+          if (target) {
+            var navbarHeight = 70;
+            var scrollTarget = target.offsetTop - navbarHeight;
+            window.scrollTo({ top: scrollTarget < 0 ? 0 : scrollTarget, behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+
+    // ── Fade-in Animations (from src/animations.js) ──
+    (function () {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.fade-in').forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
 </body>
 
 </html>
